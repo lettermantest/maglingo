@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MagLingo — Cute Electromagnetism Quest</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="homeBtn" title="Back to learning path">
+      <svg class="brand-logo" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true">
+        <rect x="6" y="14" width="18" height="20" rx="6" fill="#FF6B9D" stroke="#2D3250" stroke-width="3"/>
+        <rect x="24" y="14" width="18" height="20" rx="6" fill="#1CB0F6" stroke="#2D3250" stroke-width="3"/>
+        <rect x="18" y="14" width="12" height="20" fill="#FF6B9D"/>
+        <rect x="24" y="14" width="6" height="20" fill="#1CB0F6"/>
+        <line x1="24" y1="14" x2="24" y2="34" stroke="#2D3250" stroke-width="2.5"/>
+        <circle cx="15" cy="24" r="2.2" fill="#2D3250"/>
+        <circle cx="33" cy="24" r="2.2" fill="#2D3250"/>
+        <path d="M21 27 Q24 30 27 27" fill="none" stroke="#2D3250" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M27 5 L21 13 H26 L23 18" fill="none" stroke="#FFC800" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>MagLingo</span>
+    </div>
+    <div class="stats">
+      <div class="stat-pill streak" title="Current streak">
+        <span>🔥</span><span id="streakVal">0</span>
+      </div>
+      <div class="stat-pill xp" title="Total XP">
+        <span>💎</span><span id="xpVal">0</span>
+      </div>
+      <div class="stat-pill hearts" title="Hearts">
+        <span>💖</span><span id="heartsVal">5</span>
+      </div>
+      <button class="icon-btn" id="rhrBtn" title="Right-Hand Rule cheat card">✋</button>
+      <button class="icon-btn" id="sfxBtn" title="Toggle sound effects">🔊</button>
+    </div>
+  </header>
+
+  <main id="pathView" class="view">
+    <section class="hero-card">
+      <div id="heroMascot" class="hero-mascot"></div>
+      <div>
+        <h1>Electromagnetism Quest</h1>
+        <p>Bite-sized visual lessons from your SPH3U notes, checkpoints every 2 lessons, and a big final boss test at the end.</p>
+        <div class="hero-actions">
+          <button class="btn btn-green" id="continueBtn">Start Next Lesson</button>
+          <button class="btn btn-ghost" id="resetBtn">Reset Progress</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Unit Progress</span>
+        <span id="unitPct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="unitFill"></div></div>
+    </div>
+
+    <div id="lessonPath" class="lesson-path"></div>
+  </main>
+
+  <main id="quizView" class="view hidden">
+    <div class="quiz-header">
+      <button class="close-btn" id="exitQuizBtn" aria-label="Exit lesson">✕</button>
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="quizFill"></div>
+      </div>
+      <div class="quiz-hearts">💖 <span id="quizHeartsVal">5</span></div>
+    </div>
+
+    <div class="quiz-stage" id="quizStage"></div>
+
+    <footer class="quiz-footer" id="quizFooter">
+      <div class="feedback-wrap" id="feedbackWrap"></div>
+      <button class="btn btn-green" id="checkBtn">Check</button>
+    </footer>
+  </main>
+
+  <main id="resultView" class="view hidden">
+    <div class="result-card" id="resultCard"></div>
+  </main>
+
+  <div class="modal hidden" id="rhrModal" role="dialog" aria-modal="true" aria-labelledby="rhrTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="rhrTitle">✋ Your Class's Hand-Rule Cheat Card</h2>
+        <button class="close-btn" id="closeRhrBtn" aria-label="Close cheat card">✕</button>
+      </div>
+      <div class="cheat-grid">
+        <div class="cheat-box blue">
+          <h3>RHR #1 — Straight Wire</h3>
+          <p>Point your <strong>thumb</strong> along current <strong>I</strong>. Your curled fingers show the circular <strong>B-field</strong>.</p>
+          <p class="tiny"><code>⊙</code> = out of page (toward you) · <code>⊗</code> = into page (away)</p>
+        </div>
+        <div class="cheat-box purple">
+          <h3>RHR #2 — Solenoid / Coil</h3>
+          <p>Curl fingers in the direction of current <strong>I</strong> around the loops. Your <strong>thumb</strong> points to the <strong>North (N)</strong> pole.</p>
+        </div>
+        <div class="cheat-box pink">
+          <h3>RHR #3 — Motor Principle (Force)</h3>
+          <p>Hold your <strong>right hand</strong> with 3 fingers at 90°:</p>
+          <ul>
+            <li><strong>Thumb</strong> → Magnetic field <strong>B</strong> (N → S)</li>
+            <li><strong>Index finger</strong> → Current <strong>I</strong> (+ → −)</li>
+            <li><strong>Middle finger</strong> → <strong>Force F</strong></li>
+          </ul>
+          <p class="warn-chip">⚡ Electrons / negative charge? <strong>Use your LEFT hand!</strong></p>
+        </div>
+        <div class="cheat-box gold">
+          <h3>Lenz's Law — Quick Trick</h3>
+          <p>Induced current always <strong>opposes the change</strong>:</p>
+          <ul>
+            <li>Magnet pushing <strong>in</strong> → coil repels it (same pole faces it).</li>
+            <li>Magnet pulling <strong>out</strong> → coil pulls it back (opposite pole faces it).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="skipModal" role="dialog" aria-modal="true" aria-labelledby="skipTitle">
+    <div class="modal-card" style="max-width:440px;text-align:center">
+      <div style="font-size:2.6rem;margin-bottom:6px">⚠️</div>
+      <h2 id="skipTitle" style="margin:0 0 8px;font-weight:900">Jump ahead?</h2>
+      <p id="skipText" style="color:var(--muted);font-weight:700;margin:0 0 20px;line-height:1.45">
+        Are you sure? You may not be ready for this lesson yet!
+      </p>
+      <div class="hero-actions" style="justify-content:center">
+        <button class="btn btn-ghost" id="cancelSkipBtn">Go Back</button>
+        <button class="btn btn-blue" id="confirmSkipBtn">Try Anyway</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="lessons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
