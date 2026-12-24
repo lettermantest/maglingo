@@ -235,12 +235,18 @@ body {
 .node-btn.current::after {
   content: "";
   position: absolute;
-  inset: -8px;
+  left: 50%;
+  top: calc(50% + 4px);
+  width: calc(100% + 18px);
+  aspect-ratio: 1;
   border-radius: 50%;
   border: 4px dashed var(--gold);
   animation: spinSlow 10s linear infinite;
 }
-@keyframes spinSlow { to { transform: rotate(360deg); } }
+@keyframes spinSlow {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
 
 .node-label {
   margin-top: 10px;
